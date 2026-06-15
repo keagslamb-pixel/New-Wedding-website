@@ -1,0 +1,534 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"&gt;</p>
+<p class="p1">&lt;title&gt;Keagan &amp; Kayleigh — 23 September 2026&lt;/title&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}</p>
+<p class="p1">:root{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--green:#1F7A5C;--green-dark:#155C44;--green-deep:#0D3D2C;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--green-light:#DCF0E8;--green-mid:#7DBFA3;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--cream:#F4F9F6;--ink:#0E1A16;--ink-light:#3D5A50;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--white:#FBFEFE;--border:rgba(31,122,92,0.18);--border-soft:rgba(14,26,22,0.09);</p>
+<p class="p1">}</p>
+<p class="p1">html{scroll-behavior:smooth;}</p>
+<p class="p1">body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.7;font-weight:300;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* NAV */</p>
+<p class="p1">nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:center;gap:2rem;padding:1rem 2rem;background:rgba(244,249,246,0.94);backdrop-filter:blur(10px);border-bottom:0.5px solid var(--border);flex-wrap:wrap;}</p>
+<p class="p1">nav a{font-size:10.5px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-light);text-decoration:none;cursor:pointer;transition:color 0.2s;}</p>
+<p class="p1">nav a:hover{color:var(--green);}</p>
+<p class="p2"><br></p>
+<p class="p1">.page{display:none;}.page.active{display:block;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* HERO */</p>
+<p class="p1">.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;background:var(--cream);}</p>
+<p class="p1">.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}</p>
+<p class="p1">.geo{opacity:.05;position:absolute;width:520px;height:520px;}</p>
+<p class="p1">.eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--green);margin-bottom:2rem;position:relative;z-index:1;}</p>
+<p class="p1">.hero-names{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,8rem);font-weight:300;line-height:.95;color:var(--ink);margin-bottom:1.5rem;position:relative;z-index:1;}</p>
+<p class="p1">.hero-names em{font-style:italic;display:block;font-size:.52em;color:var(--green);letter-spacing:.08em;margin:.45em 0;}</p>
+<p class="p1">.hero-date{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;color:var(--ink-light);letter-spacing:.14em;margin-bottom:3rem;position:relative;z-index:1;}</p>
+<p class="p1">.cd-row{display:flex;gap:2.5rem;justify-content:center;margin:2rem 0 3rem;position:relative;z-index:1;}</p>
+<p class="p1">.cd-unit{text-align:center;}</p>
+<p class="p1">.cd-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--ink);line-height:1;display:block;}</p>
+<p class="p1">.cd-lbl{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-top:4px;display:block;}</p>
+<p class="p1">.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-light);font-size:10px;letter-spacing:.15em;text-transform:uppercase;animation:float 2s ease-in-out infinite;z-index:1;}</p>
+<p class="p1">@keyframes float{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}</p>
+<p class="p2"><br></p>
+<p class="p1">#flower-canvas{position:absolute;inset:0;pointer-events:none;z-index:0;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* SECTIONS */</p>
+<p class="p1">.sw{padding:6rem 2rem;max-width:860px;margin:0 auto;position:relative;}</p>
+<p class="p1">.sdiv{border:none;border-top:.5px solid var(--border-soft);margin:0 2rem;}</p>
+<p class="p1">.sl{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--green);margin-bottom:1rem;font-weight:400;}</p>
+<p class="p1">h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:300;color:var(--ink);line-height:1.1;margin-bottom:1.5rem;}</p>
+<p class="p2"><br></p>
+<p class="p1">.welcome-text{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:300;line-height:2;color:var(--ink-light);font-style:italic;max-width:660px;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* GALLERY */</p>
+<p class="p1">.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:8px;margin-top:2rem;}</p>
+<p class="p1">.gallery-item{position:relative;overflow:hidden;border-radius:4px;cursor:pointer;background:var(--green-light);aspect-ratio:4/3;}</p>
+<p class="p1">.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}</p>
+<p class="p1">.gallery-item:hover img{transform:scale(1.04);}</p>
+<p class="p1">.photo-label{position:absolute;bottom:0;left:0;right:0;padding:.6rem .9rem;background:linear-gradient(transparent,rgba(13,61,44,.7));color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:opacity .3s;}</p>
+<p class="p1">.gallery-item:hover .photo-label{opacity:1;}</p>
+<p class="p1">@media(max-width:640px){.gallery-grid{grid-template-columns:1fr 1fr;}.gallery-item{aspect-ratio:4/3;}.photo-label{opacity:1;}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* LIGHTBOX */</p>
+<p class="p1">.lightbox{position:fixed;inset:0;background:rgba(10,20,16,.92);z-index:200;display:none;align-items:center;justify-content:center;padding:2rem;}</p>
+<p class="p1">.lightbox.open{display:flex;}</p>
+<p class="p1">.lb-img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:4px;}</p>
+<p class="p1">.lb-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;}</p>
+<p class="p1">.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(31,122,92,.7);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer;}</p>
+<p class="p1">.lb-nav.prev{left:1rem;}.lb-nav.next{right:1rem;}</p>
+<p class="p1">.lb-caption{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:#fff;font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* DETAILS */</p>
+<p class="p1">.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2.5rem;border:.5px solid var(--border);border-radius:6px;overflow:hidden;}</p>
+<p class="p1">.dc{padding:2.5rem;background:var(--white);}</p>
+<p class="p1">.dc:nth-child(2){border-left:.5px solid var(--border);}</p>
+<p class="p1">.dc:nth-child(3){border-top:.5px solid var(--border);}</p>
+<p class="p1">.dc:nth-child(4){border-top:.5px solid var(--border);border-left:.5px solid var(--border);}</p>
+<p class="p1">.di{width:36px;height:36px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;color:var(--green);}</p>
+<p class="p1">.dt{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:.4rem;}</p>
+<p class="p1">.dtitle{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--ink);margin-bottom:.5rem;line-height:1.2;}</p>
+<p class="p1">.dinfo{font-size:13.5px;color:var(--ink-light);line-height:1.7;}</p>
+<p class="p1">.map-link{display:inline-flex;align-items:center;gap:5px;margin-top:.75rem;font-size:12px;letter-spacing:.08em;color:var(--green);text-decoration:none;border-bottom:.5px solid var(--green-mid);}</p>
+<p class="p2"><br></p>
+<p class="p1">/* RSVP */</p>
+<p class="p1">.rsvp-section{background:var(--white);padding:6rem 2rem;position:relative;}</p>
+<p class="p1">.rsvp-inner{max-width:520px;margin:0 auto;}</p>
+<p class="p1">.rsvp-deadline{display:inline-block;font-size:11px;letter-spacing:.14em;color:var(--green);border:.5px solid var(--green-mid);border-radius:3px;padding:4px 12px;margin-bottom:1.5rem;text-transform:uppercase;}</p>
+<p class="p1">.rsvp-login-card{background:var(--cream);border:.5px solid var(--border);border-radius:6px;padding:2rem;}</p>
+<p class="p1">.guest-list-rsvp{display:flex;flex-direction:column;gap:.6rem;margin:1.5rem 0;}</p>
+<p class="p1">.grsvp-row{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;background:var(--cream);border:.5px solid var(--border-soft);border-radius:4px;flex-wrap:wrap;gap:.5rem;}</p>
+<p class="p1">.guest-name{font-size:14px;color:var(--ink);}</p>
+<p class="p1">.guest-toggle{display:flex;gap:.4rem;}</p>
+<p class="p1">.toggle-btn{padding:5px 14px;border-radius:3px;border:.5px solid var(--border-soft);background:var(--white);font-family:'Inter',sans-serif;font-size:11.5px;cursor:pointer;}</p>
+<p class="p1">.toggle-btn.accept{background:var(--green-light);border-color:var(--green);color:var(--green-deep);font-weight:500;}</p>
+<p class="p1">.toggle-btn.decline{background:#FBF0F0;border-color:#DBA0A0;color:#8B3030;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* GIFTS */</p>
+<p class="p1">.gifts-section{padding:6rem 2rem;}</p>
+<p class="p1">.gifts-inner{max-width:680px;margin:0 auto;}</p>
+<p class="p1">.gifts-msg{font-family:'Cormorant Garamond',serif;font-size:1.22rem;font-weight:300;line-height:1.9;color:var(--ink-light);font-style:italic;margin-bottom:2.5rem;}</p>
+<p class="p1">.bank-card{background:var(--white);border:.5px solid var(--border);border-radius:6px;padding:2rem;margin-bottom:2rem;}</p>
+<p class="p1">.bank-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:1.25rem;}</p>
+<p class="p1">.bank-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:.5px solid var(--border-soft);font-size:13.5px;gap:1rem;flex-wrap:wrap;}</p>
+<p class="p1">.bank-label{color:var(--ink-light);font-size:11px;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0;}</p>
+<p class="p1">.bank-val{color:var(--ink);font-weight:400;display:flex;align-items:center;gap:.5rem;}</p>
+<p class="p1">.copy-btn{background:none;border:.5px solid var(--green-mid);border-radius:3px;color:var(--green);cursor:pointer;font-size:10px;padding:2px 8px;}</p>
+<p class="p1">.registry-link-item{display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;background:var(--white);border:.5px solid var(--border);border-radius:4px;margin-bottom:.5rem;text-decoration:none;color:var(--ink);font-size:13.5px;}</p>
+<p class="p1">.registry-link-item:hover{background:var(--green-light);}</p>
+<p class="p2"><br></p>
+<p class="p1">/* WORDLE */</p>
+<p class="p1">.wordle-section{padding:6rem 2rem;}</p>
+<p class="p1">.wordle-wrap{max-width:360px;margin:0 auto;}</p>
+<p class="p1">.wordle-grid{display:flex;flex-direction:column;gap:6px;margin:1.5rem 0;}</p>
+<p class="p1">.wrow{display:flex;gap:6px;justify-content:center;}</p>
+<p class="p1">.wtile{width:64px;height:64px;border:2px solid var(--border-soft);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;text-transform:uppercase;background:var(--white);}</p>
+<p class="p1">.wtile.filled{border-color:var(--ink-light);}</p>
+<p class="p1">.wtile.correct{background:var(--green);border-color:var(--green);color:#fff;}</p>
+<p class="p1">.wtile.present{background:#B5813A;border-color:#B5813A;color:#fff;}</p>
+<p class="p1">.wtile.absent{background:#6B7B76;border-color:#6B7B76;color:#fff;}</p>
+<p class="p1">.wkb{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:1.5rem;}</p>
+<p class="p1">.wkb-row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;}</p>
+<p class="p1">.kbk{min-width:34px;height:46px;padding:0 8px;border-radius:4px;border:none;background:#D0DDD8;color:var(--ink);font-family:'Inter',sans-serif;font-size:12px;font-weight:500;cursor:pointer;}</p>
+<p class="p1">.kbk.wide{min-width:52px;font-size:10.5px;}</p>
+<p class="p1">.kbk.correct{background:var(--green)!important;color:#fff!important;}</p>
+<p class="p1">.kbk.present{background:#B5813A!important;color:#fff!important;}</p>
+<p class="p1">.kbk.absent{background:#8A9A94!important;color:#fff!important;}</p>
+<p class="p1">.wmsg{min-height:1.6rem;text-align:center;font-size:13px;color:var(--ink-light);}</p>
+<p class="p1">.w-result{text-align:center;padding:1.5rem;border-radius:6px;margin-top:1rem;}</p>
+<p class="p1">.w-win{background:var(--green-light);border:.5px solid var(--green-mid);}</p>
+<p class="p1">.w-lose{background:#FBF5F0;border:.5px solid #D9B99A;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* FORMS */</p>
+<p class="p1">.form-row{margin-bottom:1.4rem;}</p>
+<p class="p1">label{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.5rem;}</p>
+<p class="p1">input,textarea,select{width:100%;padding:.85rem 1rem;border:.5px solid var(--border-soft);border-radius:3px;background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:14px;font-weight:300;outline:none;}</p>
+<p class="p1">input:focus,textarea:focus{border-color:var(--green);background:var(--white);}</p>
+<p class="p1">.btn-primary{width:100%;padding:1rem;background:var(--green);color:var(--white);border:none;border-radius:3px;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s;}</p>
+<p class="p1">.btn-primary:hover{background:var(--green-dark);}</p>
+<p class="p1">.btn-ghost{padding:.7rem 1.5rem;background:transparent;color:var(--green);border:.5px solid var(--green-mid);border-radius:3px;font-family:'Inter',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;}</p>
+<p class="p1">.fstatus{margin-top:1.2rem;padding:1rem 1.25rem;border-radius:3px;font-size:13.5px;display:none;}</p>
+<p class="p1">.fstatus.success{display:block;background:#E4F5EC;border:.5px solid var(--green-mid);color:var(--green-deep);}</p>
+<p class="p1">.fstatus.error{display:block;background:#FDF0F0;border:.5px solid #E5A0A0;color:#7A1F1F;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ADMIN */</p>
+<p class="p1">#page-admin{min-height:100vh;padding:7rem 2rem 4rem;}</p>
+<p class="p1">.admin-inner{max-width:960px;margin:0 auto;}</p>
+<p class="p1">.admin-lock-card{max-width:360px;margin:4rem auto;text-align:center;padding:2.5rem;background:var(--white);border:.5px solid var(--border);border-radius:6px;}</p>
+<p class="p1">.admin-tabs{display:flex;border:.5px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:2rem;width:fit-content;flex-wrap:wrap;}</p>
+<p class="p1">.atab{padding:.6rem 1.4rem;background:var(--white);border:none;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-right:.5px solid var(--border);}</p>
+<p class="p1">.atab.active{background:var(--green);color:var(--white);}</p>
+<p class="p1">.stats-row{display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;}</p>
+<p class="p1">.stat-card{flex:1;min-width:110px;padding:1.25rem;background:var(--white);border:.5px solid var(--border);border-radius:4px;text-align:center;}</p>
+<p class="p1">.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;display:block;}</p>
+<p class="p1">.stat-lbl{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);}</p>
+<p class="p1">.dtable{width:100%;border-collapse:collapse;font-size:12.5px;}</p>
+<p class="p1">.dtable th{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);text-align:left;padding:.7rem .85rem;border-bottom:.5px solid var(--border);}</p>
+<p class="p1">.dtable td{padding:.8rem .85rem;border-bottom:.5px solid rgba(14,26,22,.06);}</p>
+<p class="p1">.badge{display:inline-block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:20px;}</p>
+<p class="p1">.badge.yes{background:#E4F5EC;color:var(--green-deep);}</p>
+<p class="p1">.badge.no{background:#F5F5F5;color:#666;}</p>
+<p class="p1">.badge.pending{background:#FFF8E6;color:#7A5500;}</p>
+<p class="p1">.add-form{background:var(--white);border:.5px solid var(--border);border-radius:6px;padding:2rem;margin-bottom:2rem;}</p>
+<p class="p1">.ge-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;}</p>
+<p class="p1">.ge-row input{flex:1;}</p>
+<p class="p1">.rm-btn{width:30px;height:30px;border:.5px solid var(--border-soft);background:var(--white);border-radius:3px;cursor:pointer;flex-shrink:0;}</p>
+<p class="p1">.reg-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem;}</p>
+<p class="p1">.reg-row input{flex:1;}</p>
+<p class="p1">@media(max-width:640px){.details-grid,.form-inline{grid-template-columns:1fr;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.dc:nth-child(2){border-left:none;border-top:.5px solid var(--border);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nav{gap:1rem;padding:.8rem 1rem;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cd-row{gap:1.5rem;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.wtile{width:56px;height:56px;font-size:1.7rem;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.kbk{min-width:30px;height:44px;}</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;nav&gt;&lt;a data-goto="home"&gt;Home&lt;/a&gt;&lt;a data-goto="welcome"&gt;Welcome&lt;/a&gt;&lt;a data-goto="photos"&gt;Photos&lt;/a&gt;&lt;a data-goto="details"&gt;Details&lt;/a&gt;&lt;a data-goto="rsvp"&gt;RSVP&lt;/a&gt;&lt;a data-goto="gifts"&gt;Gifts&lt;/a&gt;&lt;a data-goto="wordle"&gt;Game&lt;/a&gt;&lt;a data-goto="admin"&gt;For us&lt;/a&gt;&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="lightbox" id="lightbox" onclick="closeLB(event)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="lb-close" onclick="closeLB()"&gt;&amp;times;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="lb-nav prev" onclick="lbNav(-1,event)"&gt;&amp;#8249;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;img class="lb-img" id="lb-img" alt=""&gt;&lt;button class="lb-nav next" onclick="lbNav(1,event)"&gt;&amp;#8250;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span class="lb-caption" id="lb-cap"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="page-main" class="page active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero" id="anchor-home"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-bg"&gt;&lt;canvas id="flower-canvas"&gt;&lt;/canvas&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="eyebrow"&gt;You are cordially invited to the wedding of&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 class="hero-names"&gt;Keagan&lt;em&gt;&amp;&lt;/em&gt;Kayleigh&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="hero-date"&gt;Wednesday, 23 September 2026 &amp;nbsp;&amp;#183;&amp;nbsp; Johannesburg&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="cd-row" id="countdown"&gt;&lt;div class="cd-unit"&gt;&lt;span class="cd-num" id="cd-days"&gt;&amp;#8212;&lt;/span&gt;&lt;span class="cd-lbl"&gt;Days&lt;/span&gt;&lt;/div&gt;&lt;div class="cd-unit"&gt;&lt;span class="cd-num" id="cd-hours"&gt;&amp;#8212;&lt;/span&gt;&lt;span class="cd-lbl"&gt;Hours&lt;/span&gt;&lt;/div&gt;&lt;div class="cd-unit"&gt;&lt;span class="cd-num" id="cd-mins"&gt;&amp;#8212;&lt;/span&gt;&lt;span class="cd-lbl"&gt;Minutes&lt;/span&gt;&lt;/div&gt;&lt;div class="cd-unit"&gt;&lt;span class="cd-num" id="cd-secs"&gt;&amp;#8212;&lt;/span&gt;&lt;span class="cd-lbl"&gt;Seconds&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="scroll-hint"&gt;&lt;svg width="16" height="20" viewBox="0 0 16 20" fill="none"&gt;&lt;rect x="1" y="1" width="14" height="18" rx="7" stroke="currentColor" stroke-width="1"/&gt;&lt;circle cx="8" cy="7" r="2" fill="currentColor"/&gt;&lt;/svg&gt;Scroll&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="anchor-welcome"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="sw"&gt;&lt;p class="sl"&gt;Welcome&lt;/p&gt;&lt;h2&gt;A celebration of love&lt;/h2&gt;&lt;p class="welcome-text"&gt;Love has brought us to this moment, and we couldn't be happier to celebrate it with the people who mean the most to us. Our wedding is more than just a day, it's the beginning of a new chapter, filled with love, laughter, and lifelong memories. We are so grateful to have you share in this special occasion, and we can't wait to celebrate together as we begin our journey as husband and wife.&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;hr class="sdiv"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="anchor-photos"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="sw"&gt;&lt;p class="sl"&gt;Our Journey&lt;/p&gt;&lt;h2&gt;Adventures together&lt;/h2&gt;&lt;div class="gallery-grid" id="gallery-grid"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;hr class="sdiv"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="anchor-details"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="sw"&gt;&lt;p class="sl"&gt;The day&lt;/p&gt;&lt;h2&gt;Wednesday, 23 September 2026&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="details-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="dc"&gt;&lt;div class="di"&gt;&lt;svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"&gt;&lt;path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;p class="dt"&gt;Ceremony&lt;/p&gt;&lt;h3 class="dtitle"&gt;Schäfflers Nursery&lt;/h3&gt;&lt;p class="dinfo"&gt;&lt;strong id="ceremony-time-val"&gt;15:15&lt;/strong&gt;&lt;br&gt;28 Johannesburg Rd&lt;br&gt;Kew, Johannesburg, 2090&lt;/p&gt;&lt;a href="https://maps.google.com/?q=28+Johannesburg+Rd,+Kew,+Johannesburg" target="_blank" class="map-link"&gt;View on map &lt;svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/&gt;&lt;polyline points="15 3 21 3 21 9"/&gt;&lt;line x1="10" y1="14" x2="21" y2="3"/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="dc"&gt;&lt;div class="di"&gt;&lt;svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="2"/&gt;&lt;path d="M3 9h18M9 21V9"/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;p class="dt"&gt;Reception&lt;/p&gt;&lt;h3 class="dtitle"&gt;Hebrew Order of David&lt;br&gt;&lt;span style="font-size:1rem;color:var(--ink-light)"&gt;HOD Centre&lt;/span&gt;&lt;/h3&gt;&lt;p class="dinfo"&gt;&lt;strong&gt;From 16:30&lt;/strong&gt;&lt;br&gt;58 Oaklands Rd&lt;br&gt;Orchards, Johannesburg, 2192&lt;/p&gt;&lt;a href="https://maps.google.com/?q=58+Oaklands+Rd,+Orchards,+Johannesburg" target="_blank" class="map-link"&gt;View on map &lt;svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/&gt;&lt;polyline points="15 3 21 3 21 9"/&gt;&lt;line x1="10" y1="14" x2="21" y2="3"/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="dc"&gt;&lt;div class="di"&gt;&lt;svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;polyline points="12 6 12 12 16 14"/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;p class="dt"&gt;Dress code&lt;/p&gt;&lt;h3 class="dtitle"&gt;Formal attire&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="dc"&gt;&lt;div class="di"&gt;&lt;svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;line x1="12" y1="8" x2="12" y2="12"/&gt;&lt;line x1="12" y1="16" x2="12.01" y2="16"/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;p class="dt"&gt;Please note&lt;/p&gt;&lt;h3 class="dtitle" style="font-size:1.1rem;line-height:1.5"&gt;The ceremony and reception are at different venues.&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;hr class="sdiv"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="anchor-rsvp"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="rsvp-section"&gt;&lt;div class="rsvp-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="sl"&gt;RSVP&lt;/p&gt;&lt;h2&gt;Will you join us?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="rsvp-deadline"&gt;Kindly respond by 1 August 2026&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="rsvp-step-login"&gt;&lt;div class="rsvp-login-card"&gt;&lt;p&gt;Enter the username you received with your invitation.&lt;/p&gt;&lt;div class="form-row"&gt;&lt;label&gt;Username&lt;/label&gt;&lt;input type="text" id="rsvp-username-input" placeholder="e.g. smithfamily" autocomplete="off"&gt;&lt;/div&gt;&lt;button class="btn-primary" id="lookup-btn"&gt;Continue&lt;/button&gt;&lt;div class="fstatus" id="login-status"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="rsvp-step-family" style="display:none"&gt;&lt;div style="margin-bottom:1.5rem"&gt;&lt;h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;margin-bottom:.4rem" id="family-greeting"&gt;&lt;/h3&gt;&lt;p style="font-size:13.5px;color:var(--ink-light)" id="family-subtext"&gt;&lt;/p&gt;&lt;/div&gt;&lt;p style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.75rem"&gt;Please respond for each guest&lt;/p&gt;&lt;div class="guest-list-rsvp" id="guest-rsvp-list"&gt;&lt;/div&gt;&lt;div class="form-row"&gt;&lt;label&gt;Email address&lt;/label&gt;&lt;input type="email" id="rsvp-email-group" placeholder="your@email.com"&gt;&lt;/div&gt;&lt;div class="form-row"&gt;&lt;label&gt;Dietary requirements&lt;/label&gt;&lt;input type="text" id="rsvp-dietary" placeholder="e.g. vegetarian, kosher, nut allergy"&gt;&lt;/div&gt;&lt;div class="form-row"&gt;&lt;label&gt;Message for Keagan &amp;amp; Kayleigh (optional)&lt;/label&gt;&lt;textarea id="rsvp-message" rows="2"&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;button class="btn-primary" id="rsvp-submit-btn"&gt;Submit our RSVP&lt;/button&gt;&lt;div class="fstatus" id="rsvp-status"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="rsvp-step-done" style="display:none;text-align:center;padding:2rem 0"&gt;&lt;div style="width:52px;height:52px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;"&gt;&lt;svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F7A5C" stroke-width="2"&gt;&lt;polyline points="20 6 9 17 4 12"/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;margin-bottom:.75rem" id="done-title"&gt;&lt;/h3&gt;&lt;p style="font-size:14px;color:var(--ink-light)" id="done-msg"&gt;&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;hr class="sdiv"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="anchor-gifts"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="gifts-section"&gt;&lt;div class="gifts-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="sl"&gt;Gifts&lt;/p&gt;&lt;h2&gt;Your presence is our gift&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="gifts-msg"&gt;We are so excited to celebrate our special day with you, your presence is truly the greatest gift we could ask for. If you would like to give a wedding gift, we have included our banking details below, along with a link to our registry. Thank you for your love and support, we can't wait to celebrate with you!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bank-card"&gt;&lt;h3&gt;Banking details&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bank-row"&gt;&lt;span class="bank-label"&gt;Account name&lt;/span&gt;&lt;span class="bank-val"&gt;&lt;span id="bank-acct-name"&gt;KS Wasserman&lt;/span&gt; &lt;button class="copy-btn" onclick="copyText('KS Wasserman')"&gt;Copy&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bank-row"&gt;&lt;span class="bank-label"&gt;Bank&lt;/span&gt;&lt;span class="bank-val" id="bank-name"&gt;ABSA&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bank-row"&gt;&lt;span class="bank-label"&gt;Branch code&lt;/span&gt;&lt;span class="bank-val"&gt;&lt;span id="bank-branch"&gt;632005&lt;/span&gt; &lt;button class="copy-btn" onclick="copyText('632005')"&gt;Copy&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bank-row"&gt;&lt;span class="bank-label"&gt;Account type&lt;/span&gt;&lt;span class="bank-val" id="bank-type"&gt;Cheque account&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bank-row"&gt;&lt;span class="bank-label"&gt;Account number&lt;/span&gt;&lt;span class="bank-val"&gt;&lt;span id="bank-num"&gt;4093577759&lt;/span&gt; &lt;button class="copy-btn" onclick="copyText('4093577759')"&gt;Copy&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="copy-confirm" id="copy-confirm" style="display:none"&gt;Copied!&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="registry-section"&gt;&lt;h3&gt;Our Registry&lt;/h3&gt;&lt;div id="registry-links-display"&gt;&lt;/div&gt;&lt;div class="registry-placeholder" id="registry-placeholder"&gt;Registry links coming soon — check back closer to the big day!&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;hr class="sdiv"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="anchor-wordle"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wordle-section"&gt;&lt;div class="wordle-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="sl"&gt;A little game&lt;/p&gt;&lt;h2&gt;Can you guess the word?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input id="wordle-hidden-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="font-size:13.5px;color:var(--ink-light);margin-bottom:.75rem"&gt;4 letters. You have 4 tries. Hint: it's all in the name.&lt;br&gt;&lt;span style="font-size:12px;color:var(--green)"&gt;&amp;#9632; Green = correct spot &amp;nbsp; &amp;#9632; &lt;span style="color:#B5813A"&gt;Orange&lt;/span&gt; = wrong spot&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="wmsg" id="wmsg"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="wordle-grid" id="wgrid" onclick="focusWordleInput()" style="cursor:pointer"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="wkb" id="wkb"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="w-win" class="w-result w-win" style="display:none"&gt;&lt;h3 style="color:var(--green-deep)"&gt;You got it! &amp;#127807;&lt;/h3&gt;&lt;p&gt;LAMB — as in Keagan &amp;amp; Kayleigh Lamb. Welcome to the family!&lt;/p&gt;&lt;button class="btn-ghost" style="margin-top:1rem" onclick="resetWordle()"&gt;Play again&lt;/button&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="w-lose" class="w-result w-lose" style="display:none"&gt;&lt;h3 style="color:#6B3A1F"&gt;So close!&lt;/h3&gt;&lt;p&gt;The word was &lt;strong&gt;LAMB&lt;/strong&gt; — as in Keagan &amp;amp; Kayleigh Lamb!&lt;/p&gt;&lt;button class="btn-ghost" style="margin-top:1rem" onclick="resetWordle()"&gt;Try again&lt;/button&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;&lt;p&gt;Keagan Lamb &lt;span&gt;&amp;amp;&lt;/span&gt; Kayleigh Wasserman&lt;/p&gt;&lt;p style="margin-top:.5rem;font-size:.85rem;color:var(--green)"&gt;23 &amp;#183; 09 &amp;#183; 2026&lt;/p&gt;&lt;/footer&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="page-admin" class="page"&gt;&lt;div id="admin-page"&gt;&lt;div class="admin-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="admin-lock"&gt;&lt;div class="admin-lock-card"&gt;&lt;h3&gt;For the couple&lt;/h3&gt;&lt;p&gt;This page is only for Keagan &amp;amp; Kayleigh&lt;/p&gt;&lt;div class="form-row"&gt;&lt;label&gt;Password&lt;/label&gt;&lt;input type="password" id="admin-pass" placeholder="Enter password"&gt;&lt;/div&gt;&lt;button class="btn-primary" onclick="checkAdmin()"&gt;View dashboard&lt;/button&gt;&lt;p id="admin-err" style="color:#c33;font-size:12px;margin-top:.75rem;display:none"&gt;Incorrect password&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="admin-content" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem"&gt;&lt;div&gt;&lt;p class="sl"&gt;Dashboard&lt;/p&gt;&lt;h2 style="margin-bottom:0"&gt;Guest management&lt;/h2&gt;&lt;/div&gt;&lt;button class="btn-ghost" onclick="goTo('home')"&gt;&amp;#8592; Back to site&lt;/button&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="admin-tabs"&gt;&lt;button class="atab active" onclick="switchTab('guests')"&gt;Guest list&lt;/button&gt;&lt;button class="atab" onclick="switchTab('rsvps')"&gt;RSVPs&lt;/button&gt;&lt;button class="atab" onclick="switchTab('registry')"&gt;Registry links&lt;/button&gt;&lt;button class="atab" onclick="switchTab('content')"&gt;Edit content&lt;/button&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="tab-guests"&gt;&lt;div class="stats-row" id="admin-stats"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="add-form"&gt;&lt;h3&gt;Add a family / group&lt;/h3&gt;&lt;div class="form-inline"&gt;&lt;div&gt;&lt;label&gt;Group name&lt;/label&gt;&lt;input type="text" id="new-group-name"&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Username&lt;/label&gt;&lt;input type="text" id="new-group-username"&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Email (optional)&lt;/label&gt;&lt;input type="email" id="new-group-email"&gt;&lt;/div&gt;&lt;/div&gt;&lt;p style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.6rem"&gt;Guests in this group&lt;/p&gt;&lt;div id="new-members-list"&gt;&lt;div class="ge-row"&gt;&lt;input type="text" placeholder="Guest full name"&gt;&lt;button class="rm-btn" onclick="rmRow(this)"&gt;&amp;#215;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;button class="add-mbtn" onclick="addRow()"&gt;+ Add another guest&lt;/button&gt;&lt;br&gt;&lt;br&gt;&lt;button class="btn-primary" style="width:auto;padding:.75rem 2rem" onclick="saveNewGroup()"&gt;Add group&lt;/button&gt;&lt;div class="fstatus" id="add-group-status"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;table class="dtable"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Group&lt;/th&gt;&lt;th&gt;Username&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Guests&lt;/th&gt;&lt;th&gt;RSVP&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id="guest-tbody"&gt;&lt;/tbody&gt;&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="no-guests-msg" style="color:var(--ink-light);font-style:italic;font-size:14px;margin-top:1.5rem;display:none"&gt;No guests added yet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="tab-rsvps" style="display:none"&gt;&lt;div class="stats-row" id="rsvp-stats"&gt;&lt;/div&gt;&lt;table class="dtable"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Group&lt;/th&gt;&lt;th&gt;Guest&lt;/th&gt;&lt;th&gt;Response&lt;/th&gt;&lt;th&gt;Dietary&lt;/th&gt;&lt;th&gt;Message&lt;/th&gt;&lt;th&gt;Submitted&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id="rsvp-detail-tbody"&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p id="no-rsvps-msg" style="color:var(--ink-light);font-style:italic;font-size:14px;margin-top:1.5rem;display:none"&gt;No RSVPs yet.&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="tab-registry" style="display:none"&gt;&lt;div class="add-form"&gt;&lt;h3&gt;Registry links&lt;/h3&gt;&lt;p style="font-size:13.5px;color:var(--ink-light);margin-bottom:1.25rem"&gt;Add links to your gift registries. They will appear on the Gifts page for guests.&lt;/p&gt;&lt;div id="registry-admin-list"&gt;&lt;/div&gt;&lt;button class="add-mbtn" onclick="addRegistryRow()"&gt;+ Add registry&lt;/button&gt;&lt;br&gt;&lt;br&gt;&lt;button class="btn-primary" style="width:auto;padding:.75rem 2rem" onclick="saveRegistry()"&gt;Save registry links&lt;/button&gt;&lt;div class="fstatus" id="registry-status"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="tab-content" style="display:none"&gt;&lt;div class="add-form"&gt;&lt;h3&gt;Edit site content&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1.5rem"&gt;&lt;label&gt;Ceremony time&lt;/label&gt;&lt;input type="text" id="edit-ceremony-time" placeholder="e.g. 15:15"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1.5rem"&gt;&lt;label&gt;Welcome paragraph&lt;/label&gt;&lt;textarea id="edit-welcome" style="min-height:120px"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1.5rem"&gt;&lt;label&gt;Gifts message&lt;/label&gt;&lt;textarea id="edit-gifts-msg" style="min-height:100px"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1.5rem"&gt;&lt;label&gt;Account name&lt;/label&gt;&lt;input type="text" id="edit-acct-name"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1.5rem"&gt;&lt;label&gt;Bank&lt;/label&gt;&lt;input type="text" id="edit-bank"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1.5rem"&gt;&lt;label&gt;Branch code&lt;/label&gt;&lt;input type="text" id="edit-branch"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1.5rem"&gt;&lt;label&gt;Account type&lt;/label&gt;&lt;input type="text" id="edit-acct-type"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1.5rem"&gt;&lt;label&gt;Account number&lt;/label&gt;&lt;input type="text" id="edit-acct-num"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;hr style="margin:1.5rem 0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;margin-bottom:1rem"&gt;Replace a photo&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:.75rem"&gt;&lt;label&gt;Photo slot&lt;/label&gt;&lt;select id="edit-photo-slot"&gt;&lt;/select&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1rem"&gt;&lt;label&gt;New photo label&lt;/label&gt;&lt;input type="text" id="edit-photo-label" placeholder="e.g. Our First Home"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-bottom:1rem"&gt;&lt;label&gt;Upload image&lt;/label&gt;&lt;input type="file" id="edit-photo-file" accept="image/*"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="edit-photo-preview" style="margin-bottom:1rem;display:none"&gt;&lt;img id="edit-photo-img" style="max-width:200px;max-height:150px;object-fit:cover;border-radius:4px;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-ghost" onclick="replacePhoto()" style="margin-bottom:1.5rem"&gt;Replace photo&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="fstatus" id="photo-status"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;hr style="margin:1.5rem 0"&gt;&lt;button class="btn-primary" onclick="saveContent()"&gt;Save all text changes&lt;/button&gt;&lt;div class="fstatus" id="content-status"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ---- STORAGE (localStorage based) ----</p>
+<p class="p1">const GK="wedding_groups_kk2026",RK="wedding_rsvps_kk2026",REGK="wedding_registry_kk2026",CK="wedding_content_kk2026";</p>
+<p class="p1">function getG(){return JSON.parse(localStorage.getItem(GK)||"[]");}</p>
+<p class="p1">function saveG(d){localStorage.setItem(GK,JSON.stringify(d));}</p>
+<p class="p1">function getR(){return JSON.parse(localStorage.getItem(RK)||"[]");}</p>
+<p class="p1">function saveR(d){localStorage.setItem(RK,JSON.stringify(d));}</p>
+<p class="p1">function getReg(){return JSON.parse(localStorage.getItem(REGK)||"[]");}</p>
+<p class="p1">function saveReg(d){localStorage.setItem(REGK,JSON.stringify(d));}</p>
+<p class="p1">function getContent(){return JSON.parse(localStorage.getItem(CK)||"{}");}</p>
+<p class="p1">function saveContentStore(d){localStorage.setItem(CK,JSON.stringify(d));}</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- PHOTOS (placeholders only, no base64 bloat) ----</p>
+<p class="p1">let PHOTOS = Array(9).fill(null).map((_,i)=&gt; ({ label: `Photo ${i+1}`, src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23DCF0E8'/%3E%3Ctext x='50' y='55' font-size='10' text-anchor='middle' fill='%231F7A5C'%3EAdd photo%3C/text%3E%3C/svg%3E" }));</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- APPLY CONTENT FROM STORAGE ----</p>
+<p class="p1">async function applyContent(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c=getContent();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.welcomeText){const el=document.querySelector(".welcome-text");if(el)el.textContent=c.welcomeText;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.giftsMsg){const el=document.querySelector(".gifts-msg");if(el)el.textContent=c.giftsMsg;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.ceremonyTime){const el=document.getElementById("ceremony-time-val");if(el)el.textContent=c.ceremonyTime;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.bankAcctName){const el=document.getElementById("bank-acct-name");if(el)el.textContent=c.bankAcctName;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.bank){const el=document.getElementById("bank-name");if(el)el.textContent=c.bank;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.branch){const el=document.getElementById("bank-branch");if(el)el.textContent=c.branch;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.acctType){const el=document.getElementById("bank-type");if(el)el.textContent=c.acctType;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.acctNum){const el=document.getElementById("bank-num");if(el)el.textContent=c.acctNum;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c.photos){c.photos.forEach((p,i)=&gt;{if(p&amp;&amp;PHOTOS[i]){if(p.src)PHOTOS[i].src=p.src;if(p.label)PHOTOS[i].label=p.label;}});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>buildGallery();</p>
+<p class="p1">}</p>
+<p class="p1">applyContent();</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- GALLERY ----</p>
+<p class="p1">let lbIdx=0;</p>
+<p class="p1">function buildGallery(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const g=document.getElementById("gallery-grid");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!g)return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>g.innerHTML=PHOTOS.map((p,i)=&gt;`&lt;div class="gallery-item" onclick="openLB(${i})"&gt;&lt;img src="${p.src}" alt="${p.label}" loading="lazy"&gt;&lt;span class="photo-label"&gt;${p.label}&lt;/span&gt;&lt;/div&gt;`).join("");</p>
+<p class="p1">}</p>
+<p class="p1">function openLB(i){lbIdx=i;document.getElementById("lb-img").src=PHOTOS[i].src;document.getElementById("lb-cap").textContent=PHOTOS[i].label;document.getElementById("lightbox").classList.add("open");}</p>
+<p class="p1">function closeLB(e){if(!e||e.target===document.getElementById("lightbox")||e.currentTarget?.tagName==="BUTTON"){document.getElementById("lightbox").classList.remove("open");}}</p>
+<p class="p1">function lbNav(d,e){if(e)e.stopPropagation();lbIdx=(lbIdx+d+PHOTOS.length)%PHOTOS.length;document.getElementById("lb-img").src=PHOTOS[lbIdx].src;document.getElementById("lb-cap").textContent=PHOTOS[lbIdx].label;}</p>
+<p class="p1">document.addEventListener("keydown",e=&gt;{if(document.getElementById("lightbox").classList.contains("open")){if(e.key==="ArrowLeft")lbNav(-1);else if(e.key==="ArrowRight")lbNav(1);else if(e.key==="Escape")closeLB();}});</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- COUNTDOWN ----</p>
+<p class="p1">(function tick(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const target=new Date("2026-09-23T15:15:00+02:00");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function update(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d=target-new Date();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(d&lt;=0){document.getElementById("countdown").innerHTML='&lt;p style="font-family:Cormorant Garamond,serif;font-size:1.5rem;font-weight:300;color:var(--green)"&gt;Today is the day!&lt;/p&gt;';return;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("cd-days").textContent=String(Math.floor(d/86400000)).padStart(2,"0");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("cd-hours").textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,"0");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("cd-mins").textContent=String(Math.floor((d%3600000)/60000)).padStart(2,"0");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("cd-secs").textContent=String(Math.floor((d%60000)/1000)).padStart(2,"0");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>update();setInterval(update,1000);</p>
+<p class="p1">})();</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- NAVIGATION ----</p>
+<p class="p1">const ANCHORS={home:"anchor-home",welcome:"anchor-welcome",photos:"anchor-photos",details:"anchor-details",rsvp:"anchor-rsvp",gifts:"anchor-gifts",wordle:"anchor-wordle"};</p>
+<p class="p1">function goTo(s){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("wordle-hidden-input")?.blur();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(s==="admin"){document.getElementById("page-main").classList.remove("active");document.getElementById("page-admin").classList.add("active");window.scrollTo(0,0);return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("page-admin").classList.remove("active");document.getElementById("page-main").classList.add("active");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{const a=ANCHORS[s];if(a){document.getElementById(a).scrollIntoView({behavior:"smooth"});}else window.scrollTo({top:0,behavior:"smooth"});},50);</p>
+<p class="p1">}</p>
+<p class="p1">document.querySelectorAll("nav a[data-goto]").forEach(el=&gt;{el.addEventListener("click",e=&gt;{e.preventDefault();goTo(el.getAttribute("data-goto"));});});</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- COPY ----</p>
+<p class="p1">function copyText(t){navigator.clipboard.writeText(t);const c=document.getElementById("copy-confirm");c.style.display="block";setTimeout(()=&gt;c.style.display="none",2000);}</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- RSVP (mobile-friendly) ----</p>
+<p class="p1">let currentGroup=null,gSel={};</p>
+<p class="p1">document.getElementById("lookup-btn")?.addEventListener("click",async()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const username=document.getElementById("rsvp-username-input").value.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const st=document.getElementById("login-status");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>st.className="fstatus";st.style.display="none";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!username){st.className="fstatus error";st.textContent="Please enter a username.";st.style.display="block";return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const groups=await getG();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const group=groups.find(g=&gt;g.username&amp;&amp;g.username.toLowerCase()===username);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!group){st.className="fstatus error";st.textContent="We couldn't find that username. Please check and try again.";st.style.display="block";return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rsvps=await getR();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(rsvps.find(r=&gt;r.groupId===group.id)){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("rsvp-step-login").style.display="none";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("rsvp-step-done").style.display="block";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("done-title").textContent="Your RSVP is already submitted";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("done-msg").textContent="We've received your response. If anything has changed, please reach out to Keagan or Kayleigh directly.";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentGroup=group;gSel={};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>group.members.forEach(m=&gt;{gSel[m]=null;});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("family-greeting").textContent="Welcome, "+group.name;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("family-subtext").textContent="Please let us know who from your group will be joining us.";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("guest-rsvp-list").innerHTML=group.members.map(n=&gt;`&lt;div class="grsvp-row"&gt;&lt;span class="guest-name"&gt;${n}&lt;/span&gt;&lt;div class="guest-toggle"&gt;&lt;button class="toggle-btn" data-name="${n}" data-val="yes"&gt;Attending&lt;/button&gt;&lt;button class="toggle-btn" data-name="${n}" data-val="no"&gt;Not attending&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join("");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll(".guest-toggle .toggle-btn").forEach(btn=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener("click",(e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const name=btn.getAttribute("data-name"),val=btn.getAttribute("data-val");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gSel[name]=val;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parent=btn.closest(".grsvp-row");parent.querySelectorAll(".toggle-btn").forEach(b=&gt;b.classList.remove("accept","decline"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(val==="yes")btn.classList.add("accept");else btn.classList.add("decline");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("rsvp-step-login").style.display="none";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("rsvp-step-family").style.display="block";</p>
+<p class="p1">});</p>
+<p class="p1">document.getElementById("rsvp-submit-btn")?.addEventListener("click",async()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(Object.values(gSel).some(v=&gt;v===null)){const st=document.getElementById("rsvp-status");st.className="fstatus error";st.textContent="Please respond for every guest.";st.style.display="block";return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const groupEmail=document.getElementById("rsvp-email-group").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!groupEmail||!groupEmail.includes("@")){const st=document.getElementById("rsvp-status");st.className="fstatus error";st.textContent="Please enter a valid email address.";st.style.display="block";return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rec={id:Date.now(),groupId:currentGroup.id,groupName:currentGroup.name,email:groupEmail,guests:gSel,dietary:document.getElementById("rsvp-dietary").value.trim(),message:document.getElementById("rsvp-message").value.trim(),submitted:new Date().toLocaleString("en-ZA",{dateStyle:"medium",timeStyle:"short"})};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rsvps=await getR();rsvps.push(rec);await saveR(rsvps);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const att=Object.values(gSel).filter(v=&gt;v==="yes").length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("rsvp-step-family").style.display="none";document.getElementById("rsvp-step-done").style.display="block";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(att&gt;0&amp;&amp;Object.values(gSel).filter(v=&gt;v==="no").length===0){document.getElementById("done-title").textContent="We'll see you there!";document.getElementById("done-msg").textContent="Your RSVP has been received. We can't wait to celebrate with "+(att===1?"you":"all of you")+" on 23 September!";}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(att===0){document.getElementById("done-title").textContent="We'll miss you";document.getElementById("done-msg").textContent="Thank you for letting us know — you'll be in our thoughts on the day.";}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{document.getElementById("done-title").textContent="RSVP received";document.getElementById("done-msg").textContent="Thank you! We've noted who will be joining us and look forward to celebrating!";}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- ADMIN ----</p>
+<p class="p1">async function checkAdmin(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(document.getElementById("admin-pass").value==="KK2026"){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("admin-lock").style.display="none";document.getElementById("admin-content").style.display="block";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>loadAdminData();loadRegistryAdmin();loadContentEditor();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}else document.getElementById("admin-err").style.display="block";</p>
+<p class="p1">}</p>
+<p class="p1">function switchTab(t){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["guests","rsvps","registry","content"].forEach(id=&gt;{document.getElementById("tab-"+id).style.display=id===t?"block":"none";});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll(".atab").forEach((btn,i)=&gt;{btn.classList.toggle("active",btn.textContent.toLowerCase().includes(t));});</p>
+<p class="p1">}</p>
+<p class="p1">async function loadAdminData(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const groups=await getG(),rsvps=await getR();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const total=groups.reduce((s,g)=&gt;s+g.members.length,0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const att=rsvps.flatMap(r=&gt;Object.entries(r.guests).filter(([,v])=&gt;v==="yes")).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dec=rsvps.flatMap(r=&gt;Object.entries(r.guests).filter(([,v])=&gt;v==="no")).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("admin-stats").innerHTML=`&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;${groups.length}&lt;/span&gt;&lt;span class="stat-lbl"&gt;Groups&lt;/span&gt;&lt;/div&gt;&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;${total}&lt;/span&gt;&lt;span class="stat-lbl"&gt;Invited&lt;/span&gt;&lt;/div&gt;&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;${rsvps.length}&lt;/span&gt;&lt;span class="stat-lbl"&gt;Responded&lt;/span&gt;&lt;/div&gt;&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;${att}&lt;/span&gt;&lt;span class="stat-lbl"&gt;Attending&lt;/span&gt;&lt;/div&gt;&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;${dec}&lt;/span&gt;&lt;span class="stat-lbl"&gt;Declined&lt;/span&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rm={};rsvps.forEach(r=&gt;{rm[r.groupId]=r;});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(groups.length===0){document.getElementById("no-guests-msg").style.display="block";document.getElementById("guest-tbody").innerHTML="";}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{document.getElementById("no-guests-msg").style.display="none";document.getElementById("guest-tbody").innerHTML=groups.map(g=&gt;`&lt;tr&gt;&lt;td&gt;${g.name}&lt;/td&gt;&lt;td style="font-family:monospace;font-size:12px;color:var(--green)"&gt;${g.username||"—"}&lt;/td&gt;&lt;td style="font-size:12px"&gt;${g.email||"—"}&lt;/td&gt;&lt;td style="font-size:12px"&gt;${g.members.join("&lt;br&gt;")}&lt;/td&gt;&lt;td&gt;${rm[g.id]?'&lt;span class="badge yes"&gt;Responded&lt;/span&gt;':'&lt;span class="badge pending"&gt;Pending&lt;/span&gt;'}&lt;/td&gt;&lt;td&gt;&lt;button class="btn-ghost" style="font-size:10px;padding:4px 10px" onclick="removeGroup('${g.id}')"&gt;Remove&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join("");}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("rsvp-stats").innerHTML=`&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;${att}&lt;/span&gt;&lt;span class="stat-lbl"&gt;Attending&lt;/span&gt;&lt;/div&gt;&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;${dec}&lt;/span&gt;&lt;span class="stat-lbl"&gt;Declined&lt;/span&gt;&lt;/div&gt;&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;${groups.length-rsvps.length}&lt;/span&gt;&lt;span class="stat-lbl"&gt;Awaiting&lt;/span&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(rsvps.length===0){document.getElementById("no-rsvps-msg").style.display="block";document.getElementById("rsvp-detail-tbody").innerHTML="";}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{document.getElementById("no-rsvps-msg").style.display="none";const rows=[];rsvps.forEach(r=&gt;{Object.entries(r.guests).forEach(([n,v],i)=&gt;{rows.push(`&lt;tr&gt;&lt;td&gt;${i===0?r.groupName:""}${i===0&amp;&amp;r.email?`&lt;br&gt;&lt;span style="font-size:11px;color:var(--ink-light)"&gt;${r.email}&lt;/span&gt;`:""}&lt;/td&gt;&lt;td&gt;${n}&lt;/td&gt;&lt;td&gt;&lt;span class="badge ${v}"&gt;${v==="yes"?"Attending":"Declined"}&lt;/span&gt;&lt;/td&gt;&lt;td style="font-size:12px"&gt;${i===0&amp;&amp;r.dietary?r.dietary:"—"}&lt;/td&gt;&lt;td style="font-style:italic;font-size:12px;max-width:160px"&gt;${i===0&amp;&amp;r.message?r.message:"—"}&lt;/td&gt;&lt;td style="font-size:11px;white-space:nowrap"&gt;${i===0?r.submitted:""}&lt;/td&gt;&lt;/tr&gt;`);});});document.getElementById("rsvp-detail-tbody").innerHTML=rows.join("");}</p>
+<p class="p1">}</p>
+<p class="p1">async function loadRegistryAdmin(){const links=await getReg();const el=document.getElementById("registry-admin-list");if(!links||links.length===0){el.innerHTML="";addRegistryRow();return;}el.innerHTML=links.map(l=&gt;`&lt;div class="reg-row"&gt;&lt;input type="text" placeholder="Registry name" value="${l.name||""}"&gt;&lt;input type="url" placeholder="https://..." value="${l.url||""}"&gt;&lt;button class="rm-btn" onclick="this.parentElement.remove()"&gt;\u00D7&lt;/button&gt;&lt;/div&gt;`).join("");}</p>
+<p class="p1">function addRegistryRow(){const el=document.getElementById("registry-admin-list");const d=document.createElement("div");d.className="reg-row";d.innerHTML='&lt;input type="text" placeholder="Registry name"&gt;&lt;input type="url" placeholder="https://..."&gt;&lt;button class="rm-btn" onclick="this.parentElement.remove()"&gt;\u00D7&lt;/button&gt;';el.appendChild(d);}</p>
+<p class="p1">async function saveRegistry(){const rows=document.querySelectorAll("#registry-admin-list .reg-row");const links=Array.from(rows).map(r=&gt;{const ins=r.querySelectorAll("input");let url=ins[1].value.trim();if(url&amp;&amp;!/^https?:\/\//i.test(url))url="https://"+url;return{name:ins[0].value.trim(),url};}).filter(l=&gt;l.name&amp;&amp;l.url);await saveReg(links);showSt(document.getElementById("registry-status"),"success","Registry links saved!");loadRegistryDisplay();}</p>
+<p class="p1">async function loadRegistryDisplay(){const links=await getReg();const ph=document.getElementById("registry-placeholder");const el=document.getElementById("registry-links-display");if(!links||links.length===0){ph.style.display="block";el.innerHTML="";return;}ph.style.display="none";el.innerHTML=links.map(l=&gt;`&lt;a href="${l.url}" target="_blank" rel="noopener noreferrer" class="registry-link-item"&gt;&lt;svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F7A5C" stroke-width="2"&gt;&lt;path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/&gt;&lt;polyline points="15 3 21 3 21 9"/&gt;&lt;line x1="10" y1="14" x2="21" y2="3"/&gt;&lt;/svg&gt;&lt;span&gt;${l.name}&lt;/span&gt;&lt;svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7DBFA3" stroke-width="2" style="margin-left:auto"&gt;&lt;path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/&gt;&lt;polyline points="15 3 21 3 21 9"/&gt;&lt;line x1="10" y1="14" x2="21" y2="3"/&gt;&lt;/svg&gt;&lt;/a&gt;`).join("");}</p>
+<p class="p1">function addRow(){const l=document.getElementById("new-members-list");const d=document.createElement("div");d.className="ge-row";d.innerHTML='&lt;input type="text" placeholder="Guest full name"&gt;&lt;button class="rm-btn" onclick="rmRow(this)"&gt;\u00D7&lt;/button&gt;';l.appendChild(d);}</p>
+<p class="p1">function rmRow(b){if(document.getElementById("new-members-list").querySelectorAll(".ge-row").length&gt;1)b.parentElement.remove();}</p>
+<p class="p1">async function saveNewGroup(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const name=document.getElementById("new-group-name").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const username=document.getElementById("new-group-username").value.trim().toLowerCase().replace(/\s+/g,"");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const email=document.getElementById("new-group-email").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const st=document.getElementById("add-group-status");st.style.display="none";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!name||!username){showSt(st,"error","Group name and username required.");return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const members=Array.from(document.getElementById("new-members-list").querySelectorAll("input[type='text']")).map(i=&gt;i.value.trim()).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(members.length===0){showSt(st,"error","Add at least one guest.");return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const groups=await getG();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(groups.find(g=&gt;g.username===username)){showSt(st,"error","Username taken.");return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>groups.push({id:Date.now().toString(),name,username,email,members});await saveG(groups);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("new-group-name").value="";document.getElementById("new-group-username").value="";document.getElementById("new-group-email").value="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("new-members-list").innerHTML='&lt;div class="ge-row"&gt;&lt;input type="text" placeholder="Guest full name"&gt;&lt;button class="rm-btn" onclick="rmRow(this)"&gt;\u00D7&lt;/button&gt;&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showSt(st,"success","Group added!");loadAdminData();</p>
+<p class="p1">}</p>
+<p class="p1">async function removeGroup(id){if(!confirm("Remove group and RSVP?"))return;await saveG((await getG()).filter(g=&gt;g.id!==id));await saveR((await getR()).filter(r=&gt;r.groupId!==id));loadAdminData();}</p>
+<p class="p1">function showSt(el,t,m){el.className="fstatus "+t;el.textContent=m;el.style.display="block";}</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- CONTENT EDITOR ----</p>
+<p class="p1">async function loadContentEditor(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c=getContent();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-welcome").value=c.welcomeText||document.querySelector(".welcome-text")?.textContent.trim()||"";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-gifts-msg").value=c.giftsMsg||document.querySelector(".gifts-msg")?.textContent.trim()||"";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-ceremony-time").value=c.ceremonyTime||"15:15";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-acct-name").value=c.bankAcctName||"KS Wasserman";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-bank").value=c.bank||"ABSA";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-branch").value=c.branch||"632005";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-acct-type").value=c.acctType||"Cheque account";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-acct-num").value=c.acctNum||"4093577759";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sel=document.getElementById("edit-photo-slot");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sel.innerHTML=PHOTOS.map((p,i)=&gt;`&lt;option value="${i}"&gt;${i+1}. ${p.label}&lt;/option&gt;`).join("");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("edit-photo-file").onchange=function(){const file=this.files[0];if(file){const reader=new FileReader();reader.onload=e=&gt;{document.getElementById("edit-photo-img").src=e.target.result;document.getElementById("edit-photo-preview").style.display="block";};reader.readAsDataURL(file);}};</p>
+<p class="p1">}</p>
+<p class="p1">async function saveContent(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c=getContent();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.welcomeText=document.getElementById("edit-welcome").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.giftsMsg=document.getElementById("edit-gifts-msg").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.ceremonyTime=document.getElementById("edit-ceremony-time").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.bankAcctName=document.getElementById("edit-acct-name").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.bank=document.getElementById("edit-bank").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.branch=document.getElementById("edit-branch").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.acctType=document.getElementById("edit-acct-type").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.acctNum=document.getElementById("edit-acct-num").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveContentStore(c);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>applyContent();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showSt(document.getElementById("content-status"),"success","Saved! Changes are now live.");</p>
+<p class="p1">}</p>
+<p class="p1">async function replacePhoto(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const slot=parseInt(document.getElementById("edit-photo-slot").value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const label=document.getElementById("edit-photo-label").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const file=document.getElementById("edit-photo-file").files[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const st=document.getElementById("photo-status");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!file&amp;&amp;!label){showSt(st,"error","Please choose a file or enter a label.");return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c=getContent();if(!c.photos)c.photos=Array(PHOTOS.length).fill(null);if(!c.photos[slot])c.photos[slot]={};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(label)c.photos[slot].label=label;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(file){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const bitmap=await createImageBitmap(file);let w=bitmap.width,h=bitmap.height;const maxSize=900;if(w&gt;maxSize||h&gt;maxSize){if(w&gt;h){h=Math.round(h*maxSize/w);w=maxSize;}else{w=Math.round(w*maxSize/h);h=maxSize;}}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const offscreen=new OffscreenCanvas(w,h);const octx=offscreen.getContext("2d");octx.drawImage(bitmap,0,0,w,h);const blob=await offscreen.convertToBlob({type:"image/jpeg",quality:.78});const b64=await new Promise(res=&gt;{const r=new FileReader();r.onload=e=&gt;res(e.target.result);r.readAsDataURL(blob);});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>c.photos[slot].src=b64;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveContentStore(c);applyContent();loadContentEditor();showSt(st,"success","Photo updated!");document.getElementById("edit-photo-preview").style.display="none";document.getElementById("edit-photo-file").value="";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- WORDLE ----</p>
+<p class="p1">const WORD="LAMB",MAX_ROWS=4;let wG=[],wC="",wOver=false;const WKEYS=[["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L"],["ENTER","Z","X","C","V","B","N","M","\u232B"]];</p>
+<p class="p1">function buildWGrid(){const g=document.getElementById("wgrid");g.innerHTML="";for(let r=0;r&lt;MAX_ROWS;r++){const row=document.createElement("div");row.className="wrow";row.id="wr"+r;for(let c=0;c&lt;WORD.length;c++){const t=document.createElement("div");t.className="wtile";t.id="wt"+r+c;row.appendChild(t);}g.appendChild(row);}}</p>
+<p class="p1">function buildWKB(){const kb=document.getElementById("wkb");kb.innerHTML="";WKEYS.forEach(row=&gt;{const r=document.createElement("div");r.className="wkb-row";row.forEach(k=&gt;{const b=document.createElement("button");b.className="kbk"+(k.length&gt;1?" wide":"");b.textContent=k;b.onclick=()=&gt;wKey(k);r.appendChild(b);});kb.appendChild(r);});}</p>
+<p class="p1">function resetWordle(){wG=[];wC="";wOver=false;document.getElementById("w-win").style.display="none";document.getElementById("w-lose").style.display="none";document.getElementById("wmsg").textContent="";buildWGrid();buildWKB();}</p>
+<p class="p1">function wKey(k){if(wOver)return;if(k==="\u232B"){if(wC.length&gt;0){wC=wC.slice(0,-1);updateTiles();}return;}if(k==="ENTER"){wSubmit();return;}if(/^[A-Z]$/.test(k)&amp;&amp;wC.length&lt;WORD.length){wC+=k;const row=wG.length,col=wC.length-1;const t=document.getElementById("wt"+row+col);t.textContent=k;t.className="wtile filled";t.classList.add("pop");setTimeout(()=&gt;t.classList.remove("pop"),150);}}</p>
+<p class="p1">function updateTiles(){const row=wG.length;for(let c=0;c&lt;WORD.length;c++){const t=document.getElementById("wt"+row+c);t.textContent=wC[c]||"";t.className="wtile"+(wC[c]?" filled":"");}}</p>
+<p class="p1">function wSubmit(){if(wC.length&lt;WORD.length){document.getElementById("wr"+wG.length).classList.add("shake");setTimeout(()=&gt;document.getElementById("wr"+wG.length).classList.remove("shake"),400);document.getElementById("wmsg").textContent="Not enough letters";return;}document.getElementById("wmsg").textContent="";const guess=wC;const result=Array(WORD.length).fill("absent");const wa=WORD.split(""),ga=guess.split(""),used=Array(WORD.length).fill(false);for(let i=0;i&lt;WORD.length;i++)if(ga[i]===wa[i]){result[i]="correct";used[i]=true;ga[i]=null;}for(let i=0;i&lt;WORD.length;i++){if(ga[i]===null)continue;for(let j=0;j&lt;WORD.length;j++){if(!used[j]&amp;&amp;wa[j]===ga[i]){result[i]="present";used[j]=true;break;}}}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rowIdx=wG.length;for(let c=0;c&lt;WORD.length;c++){const t=document.getElementById("wt"+rowIdx+c);setTimeout(()=&gt;{t.className="wtile "+result[c];},c*200);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{for(let c=0;c&lt;WORD.length;c++){const letter=guess[c];const kb=document.getElementById("kk"+letter);if(kb){const cur=kb.className;if(result[c]==="correct")kb.className="kbk correct";else if(result[c]==="present"&amp;&amp;!cur.includes("correct"))kb.className="kbk present";else if(result[c]==="absent"&amp;&amp;!cur.includes("correct")&amp;&amp;!cur.includes("present"))kb.className="kbk absent";}}},WORD.length*200+100);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>wG.push(guess);wC="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{if(guess===WORD){wOver=true;document.getElementById("w-win").style.display="block";}else if(wG.length&gt;=MAX_ROWS){wOver=true;document.getElementById("w-lose").style.display="block";}},WORD.length*200+200);</p>
+<p class="p1">}</p>
+<p class="p1">function focusWordleInput(){document.getElementById("wordle-hidden-input")?.focus();}</p>
+<p class="p1">document.addEventListener("keydown",e=&gt;{if(document.getElementById("page-admin").classList.contains("active"))return;if(document.getElementById("lightbox").classList.contains("open"))return;const k=e.key.toUpperCase();if(e.key==="Backspace")wKey("\u232B");else if(e.key==="Enter")wKey("ENTER");else if(/^[A-Za-z]$/.test(e.key))wKey(k);});</p>
+<p class="p1">buildWGrid();buildWKB();</p>
+<p class="p1">loadRegistryDisplay();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
